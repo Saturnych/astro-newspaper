@@ -6,9 +6,9 @@ export const sharedSiteConfig = {
     ? String(pkg.repository.url).replace(/\.git$/i, '')
     : 'https://github.com/Saturnych/astro-newspaper',
   /** Used when `PUBLIC_SITE_URL` is unset or not a live public URL. */
-  fallbackSiteUrl: 'https://astro-newspaper.vercel.app',
+  fallbackSiteUrl: 'https://novgazeta.ru',
   /** Fallbacks when matching `PUBLIC_*` env vars are unset. Prefer env. */
-  editorialEmail: '',
+  editorialEmail: 'info@novgazeta.ru',
   telegramUrl: '',
   donateUrl: '',
   newsletterUrl: '',
