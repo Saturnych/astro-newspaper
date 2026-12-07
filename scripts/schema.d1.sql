@@ -77,18 +77,22 @@ CREATE TABLE IF NOT EXISTS article_tags (
   PRIMARY KEY (article_id, tag_id)
 );
 
-CREATE INDEX IF NOT EXISTS idx_articles_published_at ON articles(published_at DESC);
-CREATE INDEX IF NOT EXISTS idx_articles_language_published ON articles(language, published_at DESC);
-CREATE INDEX IF NOT EXISTS idx_articles_year ON articles(year DESC);
-CREATE INDEX IF NOT EXISTS idx_articles_language_year ON articles(language, year DESC);
-CREATE INDEX IF NOT EXISTS idx_articles_language_ym ON articles(language, ym DESC);
-CREATE INDEX IF NOT EXISTS idx_articles_language_year_month ON articles(language, year DESC, month DESC);
-CREATE INDEX IF NOT EXISTS idx_articles_rubric_id ON articles(rubric_id);
+SELECT 'DROP INDEX IF EXISTS "' || name || '";'
+FROM sqlite_master
+WHERE type = 'index'
+  AND name NOT LIKE 'sqlite_autoindex_%';
+
+CREATE INDEX IF NOT EXISTS idx_articles_language_draft_slug ON articles(language, draft, slug);
+CREATE INDEX IF NOT EXISTS idx_articles_language_draft_published ON articles(language, draft, published_at DESC);
+CREATE INDEX IF NOT EXISTS idx_articles_language_draft_year ON articles(language, draft, year DESC);
+CREATE INDEX IF NOT EXISTS idx_articles_language_draft_ym ON articles(language, draft, ym DESC);
+CREATE INDEX IF NOT EXISTS idx_articles_language_draft_year_month ON articles(language, draft, year DESC, month DESC);
+CREATE INDEX IF NOT EXISTS idx_articles_language_draft_rubric ON articles(language, draft, rubric_id);
 CREATE INDEX IF NOT EXISTS idx_article_authors_author_id ON article_authors(author_id);
 CREATE INDEX IF NOT EXISTS idx_article_tags_tag_id ON article_tags(tag_id);
-CREATE INDEX IF NOT EXISTS idx_rubrics_language ON rubrics(language);
-CREATE INDEX IF NOT EXISTS idx_authors_language ON authors(language);
-CREATE INDEX IF NOT EXISTS idx_tags_language ON tags(language);
+CREATE INDEX IF NOT EXISTS idx_rubrics_language_slug ON rubrics(language, slug);
+CREATE INDEX IF NOT EXISTS idx_authors_language_slug ON authors(language, slug);
+CREATE INDEX IF NOT EXISTS idx_tags_language_slug ON tags(language, slug);
 
 -- Full-text index for search (avoids LIKE '%…%' scans on plain_text at scale).
 -- Existing DBs: also apply scripts/migrate-d1-fts.sql and scripts/migrate-articles-year.sql

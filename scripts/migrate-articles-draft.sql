@@ -14,3 +14,10 @@
 -- =============================================================================
 
 ALTER TABLE articles ADD COLUMN draft INTEGER NOT NULL DEFAULT 0;
+
+CREATE INDEX IF NOT EXISTS idx_articles_language_draft_slug ON articles(language, draft, slug);
+CREATE INDEX IF NOT EXISTS idx_articles_language_draft_published ON articles(language, draft, published_at DESC);
+CREATE INDEX IF NOT EXISTS idx_articles_language_draft_year ON articles(language, draft, year DESC);
+CREATE INDEX IF NOT EXISTS idx_articles_language_draft_ym ON articles(language, draft, ym DESC);
+CREATE INDEX IF NOT EXISTS idx_articles_language_draft_year_month ON articles(language, draft, year DESC, month DESC);
+CREATE INDEX IF NOT EXISTS idx_articles_language_draft_rubric ON articles(language, draft, rubric_id);
