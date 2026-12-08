@@ -89,7 +89,10 @@ export function createD1Client(options?: Partial<D1ClientOptions>): SqliteDb {
     }
   }
 
-  function toQueryItem(stmt: SqliteStatement): { sql: string; params: Array<string | number | null> } {
+  function toQueryItem(stmt: SqliteStatement): {
+    sql: string;
+    params: Array<string | number | null>;
+  } {
     if (typeof stmt === 'string') return { sql: stmt, params: [] };
     return { sql: stmt.sql, params: normalizeArgs(stmt.args) };
   }

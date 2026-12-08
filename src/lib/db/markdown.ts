@@ -552,10 +552,7 @@ export class MarkdownProvider implements DataProvider {
     return this.paginate(matched, page, pageSize);
   }
 
-  async getAllArticlesForFeeds(
-    language?: string,
-    options?: FeedQueryOptions
-  ): Promise<Article[]> {
+  async getAllArticlesForFeeds(language?: string, options?: FeedQueryOptions): Promise<Article[]> {
     const all = await this.loadAll();
     let items = language ? all.filter((a) => a.language === language) : all;
     if (typeof options?.limit === 'number' && options.limit > 0) {

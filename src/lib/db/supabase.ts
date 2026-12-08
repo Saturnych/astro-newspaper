@@ -215,11 +215,17 @@ export class SupabaseProvider implements DataProvider {
 
   /** Public site queries: exclude editorial drafts. */
   private articlesQuery(includeBody = true) {
-    return this.supabase.from('articles').select(this.articleSelect(includeBody)).eq('draft', false);
+    return this.supabase
+      .from('articles')
+      .select(this.articleSelect(includeBody))
+      .eq('draft', false);
   }
 
   private articlesCountQuery() {
-    return this.supabase.from('articles').select('*', { count: 'exact', head: true }).eq('draft', false);
+    return this.supabase
+      .from('articles')
+      .select('*', { count: 'exact', head: true })
+      .eq('draft', false);
   }
 
   /**
@@ -804,9 +810,7 @@ export class SupabaseProvider implements DataProvider {
     const { count, error: countErr } = await countQuery;
 
     // Missing column or empty denormalized year → filter by published_at range.
-    const usePublishedAt =
-      Boolean(countErr) ||
-      (countErr == null && (count ?? 0) === 0);
+    const usePublishedAt = Boolean(countErr) || (countErr == null && (count ?? 0) === 0);
     if (countErr && !/year/i.test(String(countErr.message ?? countErr))) {
       throw toSupabaseError(countErr);
     }
@@ -956,10 +960,7 @@ export class SupabaseProvider implements DataProvider {
     };
   }
 
-  async getAllArticlesForFeeds(
-    language?: string,
-    options?: FeedQueryOptions
-  ): Promise<Article[]> {
+  async getAllArticlesForFeeds(language?: string, options?: FeedQueryOptions): Promise<Article[]> {
     const includeBody = options?.includeBody !== false;
     let query = this.articlesQuery(includeBody).order('published_at', { ascending: false });
     if (language) query = query.eq('language', language);

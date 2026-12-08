@@ -18,10 +18,7 @@ describe('parseSlugPublicationDate', () => {
 
 describe('resolvePublishedAt', () => {
   it('keeps frontmatter when within timezone slack', () => {
-    const resolved = resolvePublishedAt(
-      '2006/01/01/special-issue',
-      '2005-12-31T21:00:00.000Z'
-    );
+    const resolved = resolvePublishedAt('2006/01/01/special-issue', '2005-12-31T21:00:00.000Z');
     expect(resolved.toISOString()).toBe('2005-12-31T21:00:00.000Z');
   });
 
@@ -42,10 +39,7 @@ describe('resolvePublishedAt', () => {
 describe('utcCalendarDayDiff', () => {
   it('counts whole UTC days', () => {
     expect(
-      utcCalendarDayDiff(
-        new Date('2023-08-29T09:00:00.000Z'),
-        new Date('2025-09-08T09:00:00.000Z')
-      )
+      utcCalendarDayDiff(new Date('2023-08-29T09:00:00.000Z'), new Date('2025-09-08T09:00:00.000Z'))
     ).toBeGreaterThan(700);
   });
 });

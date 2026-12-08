@@ -1,0 +1,15 @@
+{
+  "name": "astro-newspaper",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist"
+  },
+  "vars": {
+    "PUBLIC_DATA_SOURCE": "d1",
+    "PUBLIC_EDITORIAL_EMAIL": "info@novgazeta.ru",
+    "PUBLIC_MEDIA_BASE_URL": "https://cf.novgazeta.ru",
+    "PUBLIC_SHOW_ARTICLE_SOURCE": "false",
+    "PUBLIC_SITE_NAME": "Новая Газета",
+    "PUBLIC_SITE_URL": "https://dev.novgazeta.ru"
+  }
+}

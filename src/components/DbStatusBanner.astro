@@ -14,21 +14,19 @@ const show = isDbDegraded();
 const detail = import.meta.env.DEV ? getDbDegradedMessage() : '';
 ---
 
-{
-  show && (
-    <div class="db-status-banner" role="status">
-      <div class="container db-status-banner__inner">
-        <span class="db-status-banner__label" data-i18n="db.degraded.label">
-          {ui['db.degraded.label']}
-        </span>
-        <span class="db-status-banner__text" data-i18n="db.degraded.body">
-          {ui['db.degraded.body']}
-        </span>
-        {detail ? <span class="db-status-banner__detail">{detail}</span> : null}
-      </div>
+{show && (
+  <div class="db-status-banner" role="status">
+    <div class="container db-status-banner__inner">
+      <span class="db-status-banner__label" data-i18n="db.degraded.label">
+        {ui['db.degraded.label']}
+      </span>
+      <span class="db-status-banner__text" data-i18n="db.degraded.body">
+        {ui['db.degraded.body']}
+      </span>
+      {detail ? <span class="db-status-banner__detail">{detail}</span> : null}
     </div>
-  )
-}
+  </div>
+)}
 
 <style>
   .db-status-banner {

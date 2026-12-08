@@ -126,12 +126,10 @@ function createMockPool(state: MockDbState) {
         );
         // Args are [language?, query]
         const query = stringParams[stringParams.length - 1] ?? '';
-        const language =
-          stringParams.length > 1 ? stringParams[0] : undefined;
+        const language = stringParams.length > 1 ? stringParams[0] : undefined;
 
         let matched = state.articles.filter(
-          (a) =>
-            (!language || a.language === language) && articleMatchesQuery(a.id, query)
+          (a) => (!language || a.language === language) && articleMatchesQuery(a.id, query)
         );
         matched = [...matched].sort((a, b) => b.published_at.localeCompare(a.published_at));
 

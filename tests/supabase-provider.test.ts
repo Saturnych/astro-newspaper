@@ -271,15 +271,7 @@ function createMockSupabaseClient(state: MockDbState): SupabaseClient {
         .filter((l) => l.article_id === art.id)
         .map((l) => state.tags.find((t) => t.id === l.tag_id)?.name ?? '')
         .join(' ');
-      return [
-        art.title,
-        art.subtitle,
-        art.genre,
-        art.plain_text,
-        rubric?.name,
-        authors,
-        tags,
-      ]
+      return [art.title, art.subtitle, art.genre, art.plain_text, rubric?.name, authors, tags]
         .join(' ')
         .toLowerCase();
     };

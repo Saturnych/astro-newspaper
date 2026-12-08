@@ -289,9 +289,7 @@ export async function ensureArticlesYearColumn(
               pageSize = Math.min(basePageSize, pageSize + 2);
               pageDelayMs = Math.max(basePageDelayMs, Math.floor(pageDelayMs * 0.85));
               consecutiveSuccesses = 0;
-              console.log(
-                `[${label}] recovering pace — chunks=${pageSize}, pace=${pageDelayMs}ms`
-              );
+              console.log(`[${label}] recovering pace — chunks=${pageSize}, pace=${pageDelayMs}ms`);
             }
 
             // D1 pendingTotal is table size (scan progress via `done`).
@@ -311,11 +309,7 @@ export async function ensureArticlesYearColumn(
 
             // Skip pages (already filled) are cheap SELECTs — don't apply write pacing.
             const delayThisPage =
-              pendingIds.length === 0
-                ? d1
-                  ? YEAR_BACKFILL_D1_SKIP_DELAY_MS
-                  : 0
-                : pageDelayMs;
+              pendingIds.length === 0 ? (d1 ? YEAR_BACKFILL_D1_SKIP_DELAY_MS : 0) : pageDelayMs;
             await sleep(delayThisPage);
           } catch (error) {
             if (!isD1TransientError(error)) throw error;
@@ -342,9 +336,7 @@ export async function ensureArticlesYearColumn(
           }
         }
 
-        console.log(
-          `[${label}] articles.year backfill done (scanned ${done}, updated ${updated})`
-        );
+        console.log(`[${label}] articles.year backfill done (scanned ${done}, updated ${updated})`);
         if (forMigrateContinuation && updated >= 1000) {
           console.log(`[${label}] Waiting 8s after large year backfill before continuing…`);
           await sleep(8000);
@@ -386,10 +378,7 @@ export async function ensureArticlesYearColumn(
 }
 
 /** DDL-only service columns for SQLite/D1 (values filled on upsert / migrate). */
-export async function ensureArticlesServiceColumns(
-  db: SqliteDb,
-  label: string
-): Promise<void> {
+export async function ensureArticlesServiceColumns(db: SqliteDb, label: string): Promise<void> {
   const columns: Array<{ name: string; ddl: string }> = [
     { name: 'month', ddl: 'ALTER TABLE articles ADD COLUMN month INTEGER NOT NULL DEFAULT 0' },
     { name: 'ym', ddl: 'ALTER TABLE articles ADD COLUMN ym INTEGER NOT NULL DEFAULT 0' },

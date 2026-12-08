@@ -14,10 +14,7 @@ function renderUrl({ loc }: SitemapEntry): string {
 }
 
 export async function GET(context: APIContext) {
-  const site = (context.site?.toString() || new URL(context.request.url).origin).replace(
-    /\/$/,
-    ''
-  );
+  const site = (context.site?.toString() || new URL(context.request.url).origin).replace(/\/$/, '');
   const provider = getDataProvider();
 
   const [yearsByLocale, rubricsByLocale] = await Promise.all([

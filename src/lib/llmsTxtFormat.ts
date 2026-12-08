@@ -32,9 +32,7 @@ export function formatLlmsTxt(input: LlmsTxtInput): string {
   const site = input.siteUrl.replace(/\/+$/, '');
   const description = input.description.replace(/\.\s*$/, '').trim();
   const footerTagline = input.footerTagline.trim();
-  const summary = footerTagline
-    ? `> ${description}. ${footerTagline}`
-    : `> ${description}.`;
+  const summary = footerTagline ? `> ${description}. ${footerTagline}` : `> ${description}.`;
   const lines: string[] = [
     `# ${input.siteName}`,
     '',

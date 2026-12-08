@@ -18,10 +18,7 @@ import { Pool } from 'pg';
 import { createD1Client } from '../src/lib/db/d1Client';
 import type { SqliteDb, SqliteRow } from '../src/lib/db/sqliteTypes';
 import { getEnvFlagPath, loadEnvFile } from '../src/lib/env';
-import {
-  ensureArticlesYearColumn,
-  ensurePostgresArticlesYear,
-} from './backfillArticlesYear';
+import { ensureArticlesYearColumn, ensurePostgresArticlesYear } from './backfillArticlesYear';
 
 loadEnvFile(getEnvFlagPath());
 

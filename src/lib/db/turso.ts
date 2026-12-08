@@ -1188,10 +1188,7 @@ export class TursoProvider implements DataProvider {
     };
   }
 
-  async getAllArticlesForFeeds(
-    language?: string,
-    options?: FeedQueryOptions
-  ): Promise<Article[]> {
+  async getAllArticlesForFeeds(language?: string, options?: FeedQueryOptions): Promise<Article[]> {
     const includeBody = options?.includeBody !== false;
     const limit =
       typeof options?.limit === 'number' && options.limit > 0
@@ -1209,8 +1206,7 @@ export class TursoProvider implements DataProvider {
       sql += ' LIMIT ?';
       args.push(limit);
     }
-    const res =
-      args.length > 0 ? await this.db.execute({ sql, args }) : await this.db.execute(sql);
+    const res = args.length > 0 ? await this.db.execute({ sql, args }) : await this.db.execute(sql);
     return this.hydrateArticles(res.rows);
   }
 }

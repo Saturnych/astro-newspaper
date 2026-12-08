@@ -220,8 +220,7 @@ function formatDurationMs(durationMs: number): string {
 }
 
 function formatStatsSummary(stats: MigrationStats): string {
-  const errors =
-    stats.errors > 0 ? `, ошибок: ${stats.errors}` : '';
+  const errors = stats.errors > 0 ? `, ошибок: ${stats.errors}` : '';
   return `новых: ${stats.inserted}, обновлено: ${stats.updated}, пропущено: ${stats.skipped}${errors}`;
 }
 
@@ -762,9 +761,7 @@ async function clearArticlesFts(db: SqliteDb): Promise<void> {
   }
 
   for (;;) {
-    const page = await db.execute(
-      'SELECT article_id FROM articles_fts LIMIT 50'
-    );
+    const page = await db.execute('SELECT article_id FROM articles_fts LIMIT 50');
     if (!page.rows.length) break;
     await executeSqliteBatch(
       db,
@@ -803,9 +800,7 @@ async function rebuildArticlesFts(db: SqliteDb, label: string): Promise<void> {
 
     // Article upserts keep FTS in sync via triggers — skip full rebuild when already aligned.
     if (articlesTotal > 0 && ftsTotal === articlesTotal) {
-      console.log(
-        `[${label}] FTS index already in sync (${articlesTotal} rows) — skip rebuild`
-      );
+      console.log(`[${label}] FTS index already in sync (${articlesTotal} rows) — skip rebuild`);
       return;
     }
 
@@ -938,9 +933,7 @@ async function migrateToSqliteBackend(
 
       const done = Math.min(i + chunk.length, total);
       if (shouldLogProgress(done, total, d1 ? 200 : 500) || done >= total) {
-        console.log(
-          `${formatProgressPrefix(done, total)} [${label}] ${kind}`
-        );
+        console.log(`${formatProgressPrefix(done, total)} [${label}] ${kind}`);
       }
       if (dictBatchDelayMs > 0 && done < total) {
         await sleep(dictBatchDelayMs);
@@ -1053,9 +1046,7 @@ async function migrateToSqliteBackend(
         article.rubric.id;
       const authorLinks = resolveAuthorLinks(article.authors, authorIdByKey);
       const tagIds = uniqueIds(
-        article.tags.map(
-          (tag) => tagIdByKey.get(entityKey(tag.language, tag.slug)) ?? tag.id
-        )
+        article.tags.map((tag) => tagIdByKey.get(entityKey(tag.language, tag.slug)) ?? tag.id)
       );
 
       // One D1/libsql batch: article + authors + tags (no BEGIN/COMMIT — D1 rejects them).
@@ -1568,9 +1559,7 @@ async function migrateToPostgres(
           article.rubric.id;
         const authorLinks = resolveAuthorLinks(article.authors, authorIdByKey);
         const tagIds = uniqueIds(
-          article.tags.map(
-            (tag) => tagIdByKey.get(entityKey(tag.language, tag.slug)) ?? tag.id
-          )
+          article.tags.map((tag) => tagIdByKey.get(entityKey(tag.language, tag.slug)) ?? tag.id)
         );
 
         const svc = articleServiceFields(article);

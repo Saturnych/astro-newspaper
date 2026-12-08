@@ -1,9 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  splitSqliteStatements,
-  stripSqliteComments,
-} from '../scripts/splitSqliteStatements';
+import { splitSqliteStatements, stripSqliteComments } from '../scripts/splitSqliteStatements';
 
 describe('stripSqliteComments', () => {
   it('removes block comments including BEGIN/END keywords', () => {

@@ -120,7 +120,10 @@ describe('createD1Client', () => {
     assert.equal(typeof db.batch, 'function');
     await db.batch!([
       { sql: 'DELETE FROM article_tags WHERE article_id = ?', args: ['a1'] },
-      { sql: 'INSERT OR IGNORE INTO article_tags (article_id, tag_id) VALUES (?, ?)', args: ['a1', 't1'] },
+      {
+        sql: 'INSERT OR IGNORE INTO article_tags (article_id, tag_id) VALUES (?, ?)',
+        args: ['a1', 't1'],
+      },
     ]);
 
     assert.deepEqual(calls[0].body, {

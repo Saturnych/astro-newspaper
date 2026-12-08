@@ -1142,10 +1142,7 @@ export class PostgresProvider implements DataProvider {
     };
   }
 
-  async getAllArticlesForFeeds(
-    language?: string,
-    options?: FeedQueryOptions
-  ): Promise<Article[]> {
+  async getAllArticlesForFeeds(language?: string, options?: FeedQueryOptions): Promise<Article[]> {
     const includeBody = options?.includeBody !== false;
     const limit =
       typeof options?.limit === 'number' && options.limit > 0

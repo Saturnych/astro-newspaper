@@ -90,9 +90,7 @@ export class ResilientDataProvider implements DataProvider {
   }
 
   getTagsWithCount(language?: string) {
-    return this.run('getTagsWithCount', [] as TagWithCount[], (p) =>
-      p.getTagsWithCount(language)
-    );
+    return this.run('getTagsWithCount', [] as TagWithCount[], (p) => p.getTagsWithCount(language));
   }
 
   getArticlesByRubric(rubricSlug: string, page: number, pageSize: number, language?: string) {
