@@ -88,7 +88,8 @@
     "prettier-plugin-astro": "^1.1.2",
     "tsx": "^4.23.15",
     "typescript": "6.0.3",
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.74.0",
+    "vite-plugin-mkcert": "^2.1.0"
   },
   "engines": {
     "node": "^22.23.4 || ^24.22.1"

@@ -1,7 +1,8 @@
-import { globSync } from 'node:fs';
 import path from 'node:path';
+import { globSync } from 'node:fs';
 import { defineConfig, envField } from 'astro/config';
 import vercel from '@astrojs/vercel';
+import mkcert from 'vite-plugin-mkcert';
 import { localeCodes, locales } from './src/config';
 import pkg from './src/lib/pkg';
 
@@ -67,6 +68,9 @@ export default defineConfig({
     imageService: true,
     includeFiles: markdownFilesForVercel(),
   }),
+  vite: {
+    plugins: [mkcert()],
+  },
   image: {
     domains: [...(mediaHost ? [mediaHost] : [])],
     remotePatterns: [
