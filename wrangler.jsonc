@@ -1,9 +1,13 @@
 {
   "name": "astro-newspaper",
-  "compatibility_date": "2026-12-08",
+  "compatibility_date": "2026-12-09",
   "assets": {
+    "binding": "ASSETS",
     "directory": "./dist"
   },
+	"observability": {
+		"enabled": true
+	},
   "vars": {
     "PUBLIC_DATA_SOURCE": "d1",
     "PUBLIC_EDITORIAL_EMAIL": "info@novgazeta.ru",
