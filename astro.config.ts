@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { globSync } from 'node:fs';
 import { defineConfig, envField } from 'astro/config';
-import cloudflare from '@astrojs/cloudflare';
+import vercel from '@astrojs/vercel';
 import mkcert from 'vite-plugin-mkcert';
 import { localeCodes, locales } from './src/config';
 import pkg from './src/lib/pkg';
@@ -63,7 +63,11 @@ const mediaHost = mediaHostname();
 export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || pkg.homepage || 'https://astro-newspaper.vercel.app',
   output: 'server',
-  adapter: cloudflare(),
+  adapter: vercel({
+    webAnalytics: { enabled: true },
+    imageService: true,
+    includeFiles: markdownFilesForVercel(),
+  }),
   vite: {
     plugins: [mkcert()],
   },

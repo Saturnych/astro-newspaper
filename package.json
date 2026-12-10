@@ -57,12 +57,10 @@
     "test:supabase": "npx tsx --test tests/supabase-provider.test.ts",
     "test:postgres": "npx tsx --test tests/postgres-provider.test.ts",
     "test:turso": "npx tsx --test tests/turso-provider.test.ts",
-    "test:d1": "npx tsx --test tests/d1-provider.test.ts",
-    "generate-types": "wrangler types"
+    "test:d1": "npx tsx --test tests/d1-provider.test.ts"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/cloudflare": "^14.4.10",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/vercel": "^11.0.22",
     "@fontsource/inter": "^5.3.0",
@@ -74,8 +72,7 @@
     "gray-matter": "^4.0.3",
     "marked": "^18.3.0",
     "pg": "^8.23.1",
-    "sanitize-html": "2.17.5",
-    "wrangler": "^4.171.1"
+    "sanitize-html": "2.17.5"
   },
   "devDependencies": {
     "@aws-sdk/client-s3": "^3.1180.0",
